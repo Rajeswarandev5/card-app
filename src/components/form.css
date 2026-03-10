@@ -1,21 +1,208 @@
-.form input {
-    margin: 5px;
-    padding: 8px;
+.form-wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px); /* Fit within screen */
+}
+
+.form {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: row; /* Horizontal form for compactness */
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-shrink: 0;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 150px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem; /* Bigger text */
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input-field:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.submit-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem; /* Bigger text */
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(to right, var(--primary-color), var(--primary-hover));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 0;
+  height: max-content;
+  align-self: center; /* Align with inputs */
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.error-text {
+  color: var(--error-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.form > .error-text {
+  width: 100%; /* Make duplicate error take full width in flex row */
+  margin-top: 0.5rem;
+}
+
+/* CARDS STYLING - Carousel */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 2rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  line-height: 1;
+  padding-bottom: 4px; /* Center character visually */
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--primary-color);
+  border-color: var(--primary-hover);
+  transform: scale(1.1);
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1rem; /* Reduced gap */
+  width: 100%;
+  padding: 0.5rem 0; /* Reduced padding */
+}
+
+.card {
+  padding: 1rem; /* Compact padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem; /* Reduced gap */
+  width: 200px; /* Reduced width */
+  flex-shrink: 0;
+  opacity: 0;
+  animation: slideInFromRight 0.3s ease-out forwards; /* Faster animation */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-avatar {
+  width: 45px; /* Smaller avatar */
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-name {
+  margin: 0;
+  font-size: 1.1rem; /* Scaled down text */
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.card-role {
+  margin: 0;
+  font-size: 0.9rem; /* Scaled down text */
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
   }
-  
-  .card-container {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
-  
-  .card {
-    border: 1px solid #ccc;
-    padding: 15px;
-    border-radius: 8px;
-    width: 200px;
-  }
-  .error {
-    color: #ff4d4f;
-  }
+}

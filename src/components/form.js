@@ -9,8 +9,10 @@ function Form() {
   });
 
   const [cards, setCards] = useState([]);
-
   const [errors, setErrors] = useState({});
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const CARDS_PER_PAGE = 3;
 
   const handleChange = (e) => {
     setFormData({
@@ -56,7 +58,13 @@ function Form() {
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    setCards([...cards, formData]);
+    const newCards = [...cards, formData];
+    setCards(newCards);
+
+    // Auto-scroll to the newest page if a new card is added
+    if (newCards.length > CARDS_PER_PAGE) {
+      setCurrentIndex(Math.max(0, newCards.length - CARDS_PER_PAGE));
+    }
 
     setFormData({
       firstName: "",
@@ -67,53 +75,94 @@ function Form() {
     setErrors({});
   };
 
+  const handleNext = () => {
+    if (currentIndex < cards.length - CARDS_PER_PAGE) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
+  };
+
   return (
-    <div>
-      <form className="form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="firstName"
-          placeholder="Enter First Name"
-          value={formData.firstName}
-          onChange={handleChange}
-        />
-        {errors.firstName && <p className="error">{errors.firstName}</p>}
-        <br />
+    <div className="form-wrapper animate-fade-in">
+      <form className="form glass-panel" onSubmit={handleSubmit}>
+        <div className="input-group">
+          <input
+            className="input-field"
+            type="text"
+            name="firstName"
+            placeholder="First Name"
+            value={formData.firstName}
+            onChange={handleChange}
+          />
+          {errors.firstName && <span className="error-text">{errors.firstName}</span>}
+        </div>
 
-        <input
-          type="text"
-          name="lastName"
-          placeholder="Enter Last Name"
-          value={formData.lastName}
-          onChange={handleChange}
-        />
-        {errors.lastName && <p className="error">{errors.lastName}</p>}
-        <br />
+        <div className="input-group">
+          <input
+            className="input-field"
+            type="text"
+            name="lastName"
+            placeholder="Last Name"
+            value={formData.lastName}
+            onChange={handleChange}
+          />
+          {errors.lastName && <span className="error-text">{errors.lastName}</span>}
+        </div>
 
-        <input
-          type="text"
-          name="role"
-          placeholder="Enter Role"
-          value={formData.role}
-          onChange={handleChange}
-        />
-        {errors.role && <p className="error">{errors.role}</p>}
-        <br />
+        <div className="input-group">
+          <input
+            className="input-field"
+            type="text"
+            name="role"
+            placeholder="Role"
+            value={formData.role}
+            onChange={handleChange}
+          />
+          {errors.role && <span className="error-text">{errors.role}</span>}
+        </div>
 
-        <button type="submit">ADD</button>
-        {errors.duplicate && <p className="error">{errors.duplicate}</p>}
+        <button className="submit-btn" type="submit">ADD USER</button>
+        {errors.duplicate && <p className="error-text text-center mt-2">{errors.duplicate}</p>}
       </form>
 
       {/* CARDS */}
-      <div className="card-container">
-        {cards.map((card, index) => (
-          <div key={index} className="card">
-            <h3>
-              {card.firstName} {card.lastName}
-            </h3>
-            <p>{card.role}</p>
-          </div>
-        ))}
+      <div className="carousel-wrapper">
+        <button 
+          className="nav-btn prev-btn" 
+          onClick={handlePrev} 
+          disabled={currentIndex === 0 || cards.length <= CARDS_PER_PAGE}
+        >
+          &#8249;
+        </button>
+        
+        <div className="card-container">
+          {cards.slice(currentIndex, currentIndex + CARDS_PER_PAGE).map((card, index) => (
+            <div key={`${currentIndex}-${index}`} className="card glass-panel animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+              <div className="card-avatar">
+                {card.firstName.charAt(0)}{card.lastName.charAt(0)}
+              </div>
+              <div className="card-info">
+                <h3 className="card-name">
+                  {card.firstName} {card.lastName}
+                </h3>
+                <p className="card-role">{card.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button 
+          className="nav-btn next-btn" 
+          onClick={handleNext} 
+          disabled={currentIndex >= cards.length - CARDS_PER_PAGE || cards.length <= CARDS_PER_PAGE}
+        >
+          &#8250;
+        </button>
       </div>
     </div>
   );

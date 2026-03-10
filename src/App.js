@@ -6,7 +6,8 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-       <Form />
+        <h1 className="heading animate-fade-in">Add Cards</h1>
+        <Form />
       </header>
     </div>
   );
